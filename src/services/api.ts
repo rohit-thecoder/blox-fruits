@@ -1,8 +1,22 @@
 import {amount,seed,type Item} from '../domain/catalog';
 import type {Dealer,DealerSnapshot,Stock} from '../domain/stock';
-const base=(process.env.EXPO_PUBLIC_API_BASE_URL??'').replace(/\/$/,'');
+const base=(process.env.EXPO_PUBLIC_API_BASE_URL??'').trim().replace(/\/+$/,'');
 export const configured=Boolean(base&& (base.startsWith('https://')||(__DEV__&&base.startsWith('http://'))));
-export async function request(path:string,options:RequestInit={}):Promise<unknown>{if(!configured)throw Error('No authorized backend configured');const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);try{const r=await fetch(base+'/api/v1/'+path,{...options,signal:controller.signal});if(!r.ok)throw Error('Service unavailable ('+r.status+')');return await r.json();}finally{clearTimeout(timeout);}}
+export async function request(path:string,options:RequestInit={}):Promise<unknown>{
+ if(!configured)throw Error('No authorized backend configured');
+ const ai=path==='ai/advice',timeoutMs=ai?60000:10000,controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+ let r:Response;
+ try{r=await fetch(base+'/api/v1/'+path,{...options,signal:controller.signal});}
+ catch{throw Error(controller.signal.aborted?'Request timed out after '+timeoutMs/1000+' seconds. Check the backend connection and retry.':'Cannot reach backend. Check its URL, same Wi-Fi network, Windows firewall and whether bun run api is running.');}
+ const data:unknown=await r.json().catch(()=>null);
+ if(controller.signal.aborted)throw Error('Request timed out after '+timeoutMs/1000+' seconds.');
+ if(!r.ok)throw Error(ai&&record(data)&&typeof data.error==='string'?data.error.slice(0,300)+' (HTTP '+r.status+')':'Service unavailable (HTTP '+r.status+')');
+ if(data===null)throw Error('Invalid backend response');
+ return data;
+ }finally{clearTimeout(timeout);}
+}
 export function record(x:unknown):x is Record<string,unknown>{return !!x&&typeof x==='object'&&!Array.isArray(x);}
 const str=(x:unknown)=>typeof x==='string';
 const date=(x:unknown)=>typeof x==='string'&&Number.isFinite(Date.parse(x));
