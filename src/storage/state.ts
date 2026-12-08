@@ -1,7 +1,7 @@
 import {amount} from '../domain/catalog';
 import type {Overrides,Snapshot,Trade,Entry} from '../domain/trade';
 export type Local={version:1;favorites:string[];inventory:Record<string,number>;overrides:Overrides;saved:Snapshot[];trade:Trade;threshold:number;light:boolean;haptics:boolean;alerts:boolean;seen:string[]};
-export const defaults:Local={version:1,favorites:[],inventory:{},overrides:{},saved:[],trade:{give:[],receive:[]},threshold:5,light:false,haptics:true,alerts:false,seen:[]};
+export const defaults:Local={version:1,favorites:[],inventory:{},overrides:{},saved:[],trade:{give:[],receive:[]},threshold:5,light:true,haptics:true,alerts:false,seen:[]};
 function obj(x:unknown):x is Record<string,unknown>{return !!x&&typeof x==='object'&&!Array.isArray(x);}
 function strings(x:unknown):x is string[]{return Array.isArray(x)&&x.length<=2000&&x.every(i=>typeof i==='string'&&i.length<=200);}
 function entries(x:unknown):x is Entry[]{return Array.isArray(x)&&x.length<=4&&x.every(e=>obj(e)&&typeof e.id==='string'&&['physical','permanent','gamepass'].includes(String(e.variant)));}
