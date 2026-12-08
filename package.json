@@ -14,7 +14,7 @@
     "api": "node --env-file-if-exists=backend/.env backend/server.mjs"
   },
   "dependencies": {
-    "expo": "~58.0.0",
+    "expo": "~58.1.1",
     "react": "19.3.0",
     "react-native": "0.88.1",
     "expo-router": "~58.0.34",
