@@ -7,11 +7,12 @@
     "aliases": [],
     "physicalValue": 5000,
     "permanentValue": 11000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 5000,
+    "robuxPrice": 50,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "spin",
@@ -21,11 +22,12 @@
     "aliases": [],
     "physicalValue": 8000,
     "permanentValue": 16000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 7500,
+    "robuxPrice": 75,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "blade",
@@ -37,11 +39,12 @@
     ],
     "physicalValue": 50000,
     "permanentValue": 21000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 30000,
+    "robuxPrice": 100,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "spring",
@@ -51,11 +54,12 @@
     "aliases": [],
     "physicalValue": 60000,
     "permanentValue": 53000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 60000,
+    "robuxPrice": 180,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "bomb",
@@ -65,11 +69,12 @@
     "aliases": [],
     "physicalValue": 85000,
     "permanentValue": 76000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 80000,
+    "robuxPrice": 220,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "smoke",
@@ -79,11 +84,12 @@
     "aliases": [],
     "physicalValue": 110000,
     "permanentValue": 96000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 100000,
+    "robuxPrice": 250,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "spike",
@@ -93,11 +99,12 @@
     "aliases": [],
     "physicalValue": 180000,
     "permanentValue": 130000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 180000,
+    "robuxPrice": 380,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "flame",
@@ -107,11 +114,12 @@
     "aliases": [],
     "physicalValue": 250000,
     "permanentValue": 360000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 250000,
+    "robuxPrice": 550,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "ice",
@@ -121,11 +129,12 @@
     "aliases": [],
     "physicalValue": 550000,
     "permanentValue": 510000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 350000,
+    "robuxPrice": 750,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "sand",
@@ -135,11 +144,12 @@
     "aliases": [],
     "physicalValue": 450000,
     "permanentValue": 590000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 420000,
+    "robuxPrice": 850,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "dark",
@@ -149,11 +159,12 @@
     "aliases": [],
     "physicalValue": 450000,
     "permanentValue": 650000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 500000,
+    "robuxPrice": 950,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "eagle",
@@ -165,11 +176,12 @@
     ],
     "physicalValue": 850000,
     "permanentValue": 670000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 550000,
+    "robuxPrice": 975,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "diamond",
@@ -179,11 +191,12 @@
     "aliases": [],
     "physicalValue": 1000000,
     "permanentValue": 680000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 600000,
+    "robuxPrice": 1000,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "light",
@@ -193,11 +206,12 @@
     "aliases": [],
     "physicalValue": 850000,
     "permanentValue": 760000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 650000,
+    "robuxPrice": 1100,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "rubber",
@@ -207,11 +221,12 @@
     "aliases": [],
     "physicalValue": 750000,
     "permanentValue": 820000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 750000,
+    "robuxPrice": 1200,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "ghost",
@@ -221,11 +236,12 @@
     "aliases": [],
     "physicalValue": 850000,
     "permanentValue": 890000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 940000,
+    "robuxPrice": 1275,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "magma",
@@ -235,11 +251,12 @@
     "aliases": [],
     "physicalValue": 1250000,
     "permanentValue": 930000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 960000,
+    "robuxPrice": 1300,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "quake",
@@ -249,11 +266,12 @@
     "aliases": [],
     "physicalValue": 1100000,
     "permanentValue": 1200000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 1000000,
+    "robuxPrice": 1500,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "buddha",
@@ -263,11 +281,12 @@
     "aliases": [],
     "physicalValue": 10000000,
     "permanentValue": 1450000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 1200000,
+    "robuxPrice": 1650,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "love",
@@ -277,11 +296,12 @@
     "aliases": [],
     "physicalValue": 1600000,
     "permanentValue": 1500000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 1300000,
+    "robuxPrice": 1700,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "creation",
@@ -293,11 +313,12 @@
     ],
     "physicalValue": 2200000,
     "permanentValue": 1550000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 1400000,
+    "robuxPrice": 1750,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "spider",
@@ -307,11 +328,12 @@
     "aliases": [],
     "physicalValue": 1600000,
     "permanentValue": 1600000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 1500000,
+    "robuxPrice": 1800,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "sound",
@@ -321,11 +343,12 @@
     "aliases": [],
     "physicalValue": 2700000,
     "permanentValue": 1750000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 1700000,
+    "robuxPrice": 1900,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "phoenix",
@@ -335,11 +358,12 @@
     "aliases": [],
     "physicalValue": 2900000,
     "permanentValue": 1900000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 1800000,
+    "robuxPrice": 2000,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "portal",
@@ -349,11 +373,12 @@
     "aliases": [],
     "physicalValue": 11000000,
     "permanentValue": 1900000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 1900000,
+    "robuxPrice": 2000,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "lightning",
@@ -365,25 +390,29 @@
     ],
     "physicalValue": 21000000,
     "permanentValue": 2000000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 2100000,
+    "robuxPrice": 2100,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "pain",
     "name": "Pain",
     "rarity": "Legendary",
     "kind": "fruit",
-    "aliases": [],
+    "aliases": [
+      "Paw"
+    ],
     "physicalValue": 11000000,
     "permanentValue": 2100000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 2300000,
+    "robuxPrice": 2200,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "blizzard",
@@ -393,11 +422,12 @@
     "aliases": [],
     "physicalValue": 5300000,
     "permanentValue": 2200000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 2400000,
+    "robuxPrice": 2250,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "gravity",
@@ -407,11 +437,12 @@
     "aliases": [],
     "physicalValue": 11000000,
     "permanentValue": 2300000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 2500000,
+    "robuxPrice": 2300,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "mammoth",
@@ -421,11 +452,12 @@
     "aliases": [],
     "physicalValue": 11000000,
     "permanentValue": 2300000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 2700000,
+    "robuxPrice": 2350,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "t-rex",
@@ -435,11 +467,12 @@
     "aliases": [],
     "physicalValue": 21000000,
     "permanentValue": 2300000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 2700000,
+    "robuxPrice": 2350,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "dough",
@@ -449,11 +482,12 @@
     "aliases": [],
     "physicalValue": 33000000,
     "permanentValue": 2400000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 2800000,
+    "robuxPrice": 2400,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "shadow",
@@ -463,11 +497,12 @@
     "aliases": [],
     "physicalValue": 7000000,
     "permanentValue": 2400000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 2900000,
+    "robuxPrice": 2425,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "venom",
@@ -491,11 +526,12 @@
     "aliases": [],
     "physicalValue": 11000000,
     "permanentValue": 2600000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 3400000,
+    "robuxPrice": 2550,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "tiger",
@@ -507,11 +543,12 @@
     ],
     "physicalValue": 86000000,
     "permanentValue": 3300000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 5000000,
+    "robuxPrice": 3000,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "gas",
@@ -521,11 +558,12 @@
     "aliases": [],
     "physicalValue": 64000000,
     "permanentValue": 2500000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 3200000,
+    "robuxPrice": 2500,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "yeti",
@@ -535,11 +573,12 @@
     "aliases": [],
     "physicalValue": 76000000,
     "permanentValue": 3300000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 5000000,
+    "robuxPrice": 3000,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "control",
@@ -549,11 +588,12 @@
     "aliases": [],
     "physicalValue": 97000000,
     "permanentValue": 5300000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 9000000,
+    "robuxPrice": 4000,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "kitsune",
@@ -563,11 +603,12 @@
     "aliases": [],
     "physicalValue": 510000000,
     "permanentValue": 5200000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 8000000,
+    "robuxPrice": 4000,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "magnet",
@@ -577,11 +618,12 @@
     "aliases": [],
     "physicalValue": 350000000,
     "permanentValue": 4200000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 6000000,
+    "robuxPrice": 3500,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "east-dragon",
@@ -594,11 +636,12 @@
     ],
     "physicalValue": 2600000000,
     "permanentValue": 6100000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 15000000,
+    "robuxPrice": 5000,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "west-dragon",
@@ -611,11 +654,12 @@
     ],
     "physicalValue": 3100000000,
     "permanentValue": 6000000000,
-    "beliPrice": null,
-    "robuxPrice": null,
+    "beliPrice": 15000000,
+    "robuxPrice": 5000,
     "demand": null,
     "trend": null,
-    "artworkUrl": null
+    "artworkUrl": null,
+    "shopSource": "Reported dealer prices cross-checked 2026-12-08; confirm in Roblox. Venom excluded because later reports say off dealer."
   },
   {
     "id": "2x-mastery",
