@@ -12,7 +12,7 @@ import {adviceLines} from '../src/domain/advice';
 const prompts=['Is this trade balanced?','Explain the win or loss.','What risks should I check?','How can I improve this offer?'];
 export default function Advisor(){
  const c=useTheme(),{catalog,local}=useStore(),[q,setQ]=useState(prompts[0]),[answer,setAnswer]=useState(''),[failure,setFailure]=useState(''),[busy,setBusy]=useState(false),[checking,setChecking]=useState(false),[health,setHealth]=useState('');
- const scrollRef=useRef<ScrollView>(null);
+ const scrollRef=useRef<React.ComponentRef<typeof ScrollView>>(null);
  const pendingScroll=useRef(false),[responseId,setResponseId]=useState(0);
  const revealResult=(event:LayoutChangeEvent)=>{
   if(!pendingScroll.current)return;
