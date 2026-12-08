@@ -37,3 +37,5 @@ New installations default to a light ice-blue, navy and orange theme. Existing s
 
 ### Gemini troubleshooting
 Run the API and Expo in separate terminals. Check `http://<computer LAN IP>:8787/api/v1/health` from the phone browser, or use Check backend connection in AI Advisor. `aiStatus: configured` only confirms settings are present, not that Google accepted the key. Restart both processes after changing environment files. AI requests have a 60-second mobile deadline and 45-second upstream deadline; other endpoints retain a 10-second mobile deadline. The API returns distinct safe errors for missing configuration, upstream authentication/model/quota failures, network failures and timeouts; server logs print only diagnostic codes, not keys or prompts. Never paste secrets into issue reports.
+
+AI Advisor renders plain text (with defensive cleanup of model Markdown), automatically scrolls to the newly laid-out answer/error card, and supports requesting another fresh answer. Every generation calls Gemini anew, subject to existing rate and daily limits. No live market data is implied. Verify scrolling and keyboard dismissal on a physical device.
