@@ -1,0 +1,10 @@
+import {amount} from '../domain/catalog';
+import type {Overrides,Snapshot,Trade,Entry} from '../domain/trade';
+export type Local={version:1;favorites:string[];inventory:Record<string,number>;overrides:Overrides;saved:Snapshot[];trade:Trade;threshold:number;light:boolean;haptics:boolean;alerts:boolean;seen:string[]};
+export const defaults:Local={version:1,favorites:[],inventory:{},overrides:{},saved:[],trade:{give:[],receive:[]},threshold:5,light:false,haptics:true,alerts:false,seen:[]};
+function obj(x:unknown):x is Record<string,unknown>{return !!x&&typeof x==='object'&&!Array.isArray(x);}
+function strings(x:unknown):x is string[]{return Array.isArray(x)&&x.length<=2000&&x.every(i=>typeof i==='string'&&i.length<=200);}
+function entries(x:unknown):x is Entry[]{return Array.isArray(x)&&x.length<=4&&x.every(e=>obj(e)&&typeof e.id==='string'&&['physical','permanent','gamepass'].includes(String(e.variant)));}
+function priced(x:unknown){return entries(x)&&x.every(e=>{const v=e as unknown as Record<string,unknown>;return typeof v.name==='string'&&(v.value===null||amount(v.value))&&(v.beli===null||amount(v.beli))&&typeof v.source==='string';});}
+function snapshot(x:unknown){return obj(x)&&typeof x.id==='string'&&typeof x.createdAt==='string'&&Number.isFinite(Date.parse(x.createdAt))&&priced(x.give)&&priced(x.receive)&&typeof x.threshold==='number'&&x.threshold>=0&&x.threshold<=100;}
+export function parseLocal(raw:string):Local{if(raw.length>1500000)throw Error('Backup too large');const x:unknown=JSON.parse(raw);if(!obj(x)||x.version!==1||!strings(x.favorites)||!strings(x.seen)||!obj(x.inventory)||!Object.values(x.inventory).every(n=>amount(n)&&n<=999)||!obj(x.overrides)||!Object.values(x.overrides).every(amount)||!Array.isArray(x.saved)||x.saved.length>100||!x.saved.every(snapshot)||!obj(x.trade)||!entries(x.trade.give)||!entries(x.trade.receive)||typeof x.threshold!=='number'||!Number.isFinite(x.threshold)||x.threshold<0||x.threshold>100||typeof x.light!=='boolean'||typeof x.haptics!=='boolean'||typeof x.alerts!=='boolean')throw Error('Invalid version 1 backup');return x as unknown as Local;}

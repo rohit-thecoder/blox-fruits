@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Fruit Calculator & Stock",
+    "slug": "fruit-calculator-stock",
+    "scheme": "fruitcalculator",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.infineticstudios.fruitcalculator",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.infineticstudios.fruitcalculator",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-notifications"
+    ],
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  }
+}
