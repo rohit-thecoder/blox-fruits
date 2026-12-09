@@ -1,3 +1,4 @@
+import {AdBanner} from '../../src/ads/AdBanner';
 import React from 'react';
 import {View,Pressable,Image as NativeImage} from 'react-native';
 import {router,type Href} from 'expo-router';
@@ -18,7 +19,7 @@ export default function Home(){
  const c=useTheme(),{local,catalog,update}=useStore();
  const rows=catalog.items.filter(x=>local.favorites.includes(x.id)).slice(0,4);
  let known=0,unknown=false;for(const [id,q] of Object.entries(local.inventory)){if(!q)continue;const value=price({id,variant:'physical'},catalog.items,local.overrides).value;if(value===null||!Number.isSafeInteger(known+value*q))unknown=true;else known+=value*q;}
- return <Page>
+ return <Page footer={<AdBanner route="/"/>}>
  <View style={styles.row}><NativeImage source={require('../../assets/app-icon.png')} style={{width:40,height:40,borderRadius:12}}/><View style={styles.grow}><Txt size={12} tone="info" bold>FRUIT CALCULATOR</Txt><Txt size={19} bold>& Stock</Txt></View><Button compact label={local.light?'Dark':'Light'} icon={local.light?'moon-outline':'sunny-outline'} onPress={()=>update(l=>({...l,light:!l.light}))}/></View>
  <Head eyebrow="Market workspace" title="Trade smarter." sub="Your independent Blox Fruits companion."/>
  <LinearGradient colors={[c.navy,c.heroEnd]} start={{x:0,y:0}} end={{x:1,y:1}} style={{borderRadius:23,padding:19,gap:15}}>

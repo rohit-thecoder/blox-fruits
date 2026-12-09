@@ -1,3 +1,4 @@
+import {useAds} from '../../src/ads/AdsProvider';
 import React,{useState} from 'react';
 import {View,Share,Alert,Pressable,useWindowDimensions} from 'react-native';
 import * as Clipboard from 'expo-clipboard';
@@ -10,6 +11,7 @@ import {useStore} from '../../src/store/AppStore';
 import {useTheme} from '../../src/theme/theme';
 
 export default function TradeScreen(){
+ const {finishTrade}=useAds();
  const c=useTheme(),{catalog,local,update}=useStore(),[side,setSide]=useState<keyof Trade|null>(null),{width}=useWindowDimensions();
  const snap=evaluate(local.trade,catalog.items,local.overrides,local.threshold),r=snap.result;
  const tone=r.verdict==='Win'?'win':r.verdict==='Loss'?'loss':r.verdict==='Fair'?'accent':'muted';
@@ -38,6 +40,7 @@ export default function TradeScreen(){
  <Card><View style={styles.row}><IconTile name="shield-checkmark-outline"/><View style={styles.grow}><Txt bold>In-game eligibility</Txt><Txt size={12} tone="muted">Separate Beli price check</Txt></View></View><Pill label={r.gap===null?'Unknown':r.gap<=40?'Within reported limit':'Over reported limit'} tone={r.gap===null?'muted':r.gap<=40?'win':'loss'}/><Txt>{r.rule}{r.gap!==null?' ('+r.gap.toFixed(2)+'%)':''}</Txt><Txt size={12} tone="muted">Stored permanent fruits and gamepasses must be eligible gifts. Verify restrictions in Roblox.</Txt></Card>
  <Card style={{backgroundColor:c.infoSoft}}><View style={styles.row}><IconTile name="sparkles-outline" tone="info"/><View style={styles.grow}><Txt bold>AI Trade Advisor</Txt><Txt size={12} tone="muted">Optional Gemini-powered explanation of this offer.</Txt></View></View><Button label="Ask Gemini about this trade" icon="sparkles-outline" disabled={!complete} onPress={()=>router.push('/advisor')}/><Txt size={11} tone="muted">Uses your current calculated offer, not live stock or AI-generated prices.</Txt></Card>
  <Button label="Save trade" icon="bookmark-outline" primary disabled={!complete} onPress={()=>{update(l=>({...l,saved:[{...snap,id:Date.now().toString()+Math.random().toString(36).slice(2),createdAt:new Date().toISOString()},...l.saved].slice(0,100)}));Alert.alert('Trade saved');}}/>
+ {complete&&<Button label="Finish & start new trade" icon="arrow-forward-outline" onPress={()=>{finishTrade();update(l=>({...l,trade:{give:[],receive:[]}}));}}/>}
  {side&&<Picker onClose={()=>setSide(null)} onPick={e=>{update(l=>({...l,trade:add(l.trade,side,e)}));setSide(null);}}/>}
  </Page>;
 }
