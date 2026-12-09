@@ -15,7 +15,7 @@ function initialize(sdk:SDK){
  return initPromise;
 }
 export function AdsProvider({children}:{children:ReactNode}){
- const [sdk,setSdk]=useState<SDK|null>(null),[allowed,setAllowed]=useState(false),[privacyRequired,setPrivacyRequired]=useState(false),[privacyBusy,setPrivacyBusy]=useState(false),[status,setStatus]=useState('Ads inactive');
+ const [sdk,setSdk]=useState<SDK|null>(null),[allowed,setAllowed]=useState(false),[privacyRequired,setPrivacyRequired]=useState(false),[privacyBusy,setPrivacyBusy]=useState(false),[status,setStatus]=useState('Ads inactive'),[generation,setGeneration]=useState(0);
  const gate=useRef({...initialGate}),ad=useRef<Ad|null>(null),loadedAt=useRef(0),showing=useRef(false),permit=useRef(false),privacyLock=useRef(false),hydrated=useRef(false),retryLoad=useRef<(()=>void)|null>(null),lastFinish=useRef(0);
  useEffect(()=>{
   if(Platform.OS!=='android'||Constants.executionEnvironment==='storeClient')return;
@@ -48,7 +48,7 @@ export function AdsProvider({children}:{children:ReactNode}){
   ad.current=instance;loadedAt.current=0;
   const load=()=>{if(!active||!permit.current||loading||showing.current||loadedAt.current||AppState.currentState!=='active')return;loading=true;try{instance.load();}catch{schedule();}};
   const schedule=()=>{loading=false;loadedAt.current=0;if(!active)return;clearTimeout(retry);failures++;retry=setTimeout(()=>{retry=undefined;load();},Math.min(120_000,30_000*2**Math.min(failures-1,2)));};
-  retryLoad.current=schedule;
+  retryLoad.current=()=>{if(!active)return;clearTimeout(retry);retry=setTimeout(()=>{retry=undefined;if(active)setGeneration(g=>g+1);},30_000);};
   const unsub=[
    instance.addAdEventListener(sdk.AdEventType.LOADED,()=>{if(!active)return;loading=false;failures=0;loadedAt.current=Date.now();}),
    instance.addAdEventListener(sdk.AdEventType.CLOSED,()=>{showing.current=false;loadedAt.current=0;loading=false;if(active)load();}),
@@ -56,10 +56,10 @@ export function AdsProvider({children}:{children:ReactNode}){
   ];
   const app=AppState.addEventListener('change',s=>{if(s==='active'&&!retry)load();});
   // Refresh aged inventory away from the transition; never display an ad later.
-  const expiry=setInterval(()=>{if(loadedAt.current&&Date.now()-loadedAt.current>=MAX_AD_AGE_MS&&!showing.current){loadedAt.current=0;load();}},60_000);
+  const expiry=setInterval(()=>{if(loadedAt.current&&Date.now()-loadedAt.current>=MAX_AD_AGE_MS&&!showing.current){loadedAt.current=0;setGeneration(g=>g+1);}},60_000);
   load();
   return()=>{active=false;clearTimeout(retry);clearInterval(expiry);app.remove();unsub.forEach(fn=>fn());if(ad.current===instance){ad.current=null;loadedAt.current=0;retryLoad.current=null;}};
- },[sdk,allowed]);
+ },[sdk,allowed,generation]);
  const finishTrade=useCallback(()=>{
   if(!hydrated.current||!permit.current)return;
   const now=Date.now(),instance=ad.current;
