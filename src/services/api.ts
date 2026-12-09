@@ -2,17 +2,28 @@ import {amount,seed,type Item} from '../domain/catalog';
 import type {Dealer,DealerSnapshot,Stock} from '../domain/stock';
 const base=(process.env.EXPO_PUBLIC_API_BASE_URL??'').trim().replace(/\/+$/,'');
 export const configured=Boolean(base&& (base.startsWith('https://')||(__DEV__&&base.startsWith('http://'))));
+export const backendUrl=base;
+export async function checkAiBackend(){
+ const data=await request('health');
+ if(!record(data)||data.status!=='ok')throw Error('Invalid backend health response.');
+ if(data.aiStatus!=='configured')throw Error('Backend is reachable, but Gemini is not configured. Check backend/.env and restart bun run api.');
+ return data;
+}
+
 export async function request(path:string,options:RequestInit={}):Promise<unknown>{
  if(!configured)throw Error('No authorized backend configured');
- const ai=path==='ai/advice',timeoutMs=ai?60000:10000,controller=new AbortController();
+ const ai=path==='ai/advice',timeoutMs=ai?60000:path==='health'?6000:10000,controller=new AbortController();
+ const started=Date.now();
+ if(__DEV__&&(ai||path==='health'))console.log('[FruitAPI] request',path,base);
  const timeout=setTimeout(()=>controller.abort(),timeoutMs);
  try{
  let r:Response;
  try{r=await fetch(base+'/api/v1/'+path,{...options,signal:controller.signal});}
- catch{throw Error(controller.signal.aborted?'Request timed out after '+timeoutMs/1000+' seconds. Check the backend connection and retry.':'Cannot reach backend. Check its URL, same Wi-Fi network, Windows firewall and whether bun run api is running.');}
+ catch(e){if(__DEV__&&(ai||path==='health'))console.log('[FruitAPI] transport failure',path,Date.now()-started,e instanceof Error?e.message:String(e));throw Error(controller.signal.aborted?(ai?'No AI response after 60 seconds. Check the backend terminal for [Gemini] request/response logs.':'Backend health/request timeout after '+timeoutMs/1000+' seconds. Check the configured URL, Wi-Fi and firewall.'):'Cannot reach backend. Check its URL, same Wi-Fi network, Windows firewall and whether bun run api is running.');}
+ if(__DEV__&&(ai||path==='health'))console.log('[FruitAPI] HTTP',path,r.status,Date.now()-started+'ms');
  const data:unknown=await r.json().catch(()=>null);
  if(controller.signal.aborted)throw Error('Request timed out after '+timeoutMs/1000+' seconds.');
- if(!r.ok)throw Error(ai&&record(data)&&typeof data.error==='string'?data.error.slice(0,300)+' (HTTP '+r.status+')':'Service unavailable (HTTP '+r.status+')');
+ if(!r.ok)throw Error(ai&&record(data)&&typeof data.error==='string'?data.error.slice(0,300)+' (HTTP '+r.status+(typeof data.code==='string'?', '+data.code:'')+')':'Service unavailable (HTTP '+r.status+')');
  if(data===null)throw Error('Invalid backend response');
  return data;
  }finally{clearTimeout(timeout);}

@@ -13,7 +13,8 @@
     "doctor": "npx expo-doctor",
     "api": "node --env-file-if-exists=backend/.env backend/server.mjs",
     "check:release": "node scripts/check-release.mjs",
-    "prepare:firebase": "node scripts/prepare-firebase.mjs"
+    "prepare:firebase": "node scripts/prepare-firebase.mjs",
+    "test:api": "node --env-file-if-exists=backend/.env scripts/test-api.mjs"
   },
   "dependencies": {
     "expo": "~58.1.2",

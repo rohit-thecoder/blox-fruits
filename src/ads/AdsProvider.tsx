@@ -9,8 +9,8 @@ type Ad=ReturnType<SDK['InterstitialAd']['createForAdRequest']>;
 function describe(error:unknown){const e=error as {code?:unknown;message?:unknown}|null;return [typeof e?.code==='string'?e.code:'',typeof e?.message==='string'?e.message.slice(0,350):'Unknown error'].filter(Boolean).join(': ');}
 function log(stage:string,detail?:unknown){if(__DEV__||!liveAds)console.log('[FruitAds]',stage,detail??'');}
 async function gather(sdk:SDK){try{return await sdk.AdsConsent.gatherConsent();}catch(e){log('consent gather failed',describe(e));const info=await sdk.AdsConsent.getConsentInfo();if(info.canRequestAds)return info;throw e;}}
-type AdsState={sdk:SDK|null;allowed:boolean;privacyRequired:boolean;privacyBusy:boolean;status:string;interstitialStatus:string;testInterstitial:()=>void;finishTrade:()=>void;privacy:()=>void};
-const Context=createContext<AdsState>({sdk:null,allowed:false,privacyRequired:false,privacyBusy:false,status:'Ads unavailable',interstitialStatus:'Not initialized',testInterstitial:()=>{},finishTrade:()=>{},privacy:()=>{}});
+type AdsState={sdk:SDK|null;allowed:boolean;privacyRequired:boolean;privacyBusy:boolean;status:string;interstitialStatus:string;testInterstitial:()=>void;retrySetup:()=>void;finishTrade:()=>void;privacy:()=>void};
+const Context=createContext<AdsState>({sdk:null,allowed:false,privacyRequired:false,privacyBusy:false,status:'Ads unavailable',interstitialStatus:'Not initialized',testInterstitial:()=>{},retrySetup:()=>{},finishTrade:()=>{},privacy:()=>{}});
 const storageKey='fruit.ads.lastAttempt.v1';
 let initPromise:Promise<unknown>|null=null;
 function initialize(sdk:SDK){
@@ -18,7 +18,7 @@ function initialize(sdk:SDK){
  return initPromise;
 }
 export function AdsProvider({children}:{children:ReactNode}){
- const [sdk,setSdk]=useState<SDK|null>(null),[allowed,setAllowed]=useState(false),[privacyRequired,setPrivacyRequired]=useState(false),[privacyBusy,setPrivacyBusy]=useState(false),[status,setStatus]=useState(Platform.OS==='android'&&Constants.executionEnvironment!=='storeClient'?'Initializing native ad SDK and consent…':'Native Android build required (Expo Go does not support ads)'),[generation,setGeneration]=useState(0),[interstitialStatus,setInterstitialStatus]=useState('Not initialized');
+ const [sdk,setSdk]=useState<SDK|null>(null),[allowed,setAllowed]=useState(false),[privacyRequired,setPrivacyRequired]=useState(false),[privacyBusy,setPrivacyBusy]=useState(false),[status,setStatus]=useState(Platform.OS==='android'&&Constants.executionEnvironment!=='storeClient'?'Initializing native ad SDK and consent…':'Native Android build required (Expo Go does not support ads)'),[generation,setGeneration]=useState(0),[interstitialStatus,setInterstitialStatus]=useState('Not initialized'),[setupVersion,setSetupVersion]=useState(0);
  const gate=useRef({...initialGate}),ad=useRef<Ad|null>(null),loadedAt=useRef(0),showing=useRef(false),permit=useRef(false),privacyLock=useRef(false),hydrated=useRef(false),retryLoad=useRef<(()=>void)|null>(null),lastFinish=useRef(0);
  useEffect(()=>{
   if(Platform.OS!=='android'||Constants.executionEnvironment==='storeClient'){log('native ads skipped',Constants.executionEnvironment);return;}
@@ -45,7 +45,7 @@ export function AdsProvider({children}:{children:ReactNode}){
    }catch(e){log('initialization failed',describe(e));if(active){setSdk(module);permit.current=false;setAllowed(false);setStatus((module?'Consent / SDK error: ':'Native SDK unavailable: ')+describe(e));}}finally{if(active){privacyLock.current=false;setPrivacyBusy(false);}}
   })();
   return()=>{active=false;permit.current=false;privacyLock.current=false;};
- },[]);
+ },[setupVersion]);
  useEffect(()=>{
   if(!sdk||!allowed)return;
   let active=true,loading=false,failures=0;let retry:ReturnType<typeof setTimeout>|undefined;
@@ -85,6 +85,10 @@ export function AdsProvider({children}:{children:ReactNode}){
   showing.current=true;loadedAt.current=0;setInterstitialStatus('Showing test ad');log('manual test interstitial');
   try{void instance.show().catch(e=>{showing.current=false;setInterstitialStatus(describe(e));log('test show error',describe(e));if(ad.current===instance)retryLoad.current?.();});}catch(e){showing.current=false;setInterstitialStatus(describe(e));log('test show error',describe(e));if(ad.current===instance)retryLoad.current?.();}
  },[]);
+ const retrySetup=useCallback(()=>{
+  if(privacyLock.current||showing.current)return;
+  permit.current=false;setAllowed(false);setStatus('Retrying native SDK and consent…');setSetupVersion(v=>v+1);
+ },[]);
  const privacy=useCallback(()=>{
   if(!sdk||showing.current||privacyLock.current)return;
   privacyLock.current=true;permit.current=false;setPrivacyBusy(true);setAllowed(false);
@@ -98,6 +102,6 @@ export function AdsProvider({children}:{children:ReactNode}){
   }catch(e){log('privacy retry failed',describe(e));setStatus('Ads paused: '+describe(e));Alert.alert('Ad privacy','Unable to update privacy options. Ads are paused. Try again later.');}
   finally{privacyLock.current=false;setPrivacyBusy(false);}})();
  },[sdk,privacyRequired]);
- return <Context.Provider value={{sdk,allowed,privacyRequired,privacyBusy,status,interstitialStatus:allowed?interstitialStatus:'Waiting for consent / SDK',testInterstitial,finishTrade,privacy}}>{children}</Context.Provider>;
+ return <Context.Provider value={{sdk,allowed,privacyRequired,privacyBusy,status,interstitialStatus:allowed?interstitialStatus:'Waiting for consent / SDK',testInterstitial,retrySetup,finishTrade,privacy}}>{children}</Context.Provider>;
 }
 export const useAds=()=>useContext(Context);
