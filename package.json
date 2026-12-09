@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts backend/*.test.mjs",
     "doctor": "npx expo-doctor",
-    "api": "node --env-file-if-exists=backend/.env backend/server.mjs"
+    "api": "node --env-file-if-exists=backend/.env backend/server.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "prepare:firebase": "node scripts/prepare-firebase.mjs"
   },
   "dependencies": {
     "expo": "~58.1.2",
@@ -32,7 +34,8 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "@expo/vector-icons": "^15.0.2",
     "expo-font": "~58.0.10",
-    "react-native-google-mobile-ads": "17.4.0"
+    "react-native-google-mobile-ads": "17.4.0",
+    "expo-updates": "~58.0.23"
   },
   "devDependencies": {
     "typescript": "~6.0.3",
