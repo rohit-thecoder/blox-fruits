@@ -10,6 +10,7 @@ async function call(path,options={},timeout=6000){
 }
 try{
  const health=await call('health');console.log('Health:',health.status,'Gemini:',health.aiStatus);
+ if(process.argv.includes('--health-only'))process.exit(0);
  if(health.aiStatus!=='configured')throw Error('Enable Gemini in backend/.env and restart bun run api.');
  const result=await call('ai/advice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'Is this trade balanced?',tradeSnapshot:{give:[{name:'Buddha',variant:'physical',value:10000000}],receive:[{name:'Portal',variant:'physical',value:11000000}],threshold:5}})},55000);
  if(typeof result.answer!=='string'||!result.answer.trim())throw Error('No usable answer');

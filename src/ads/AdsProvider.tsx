@@ -48,14 +48,14 @@ export function AdsProvider({children}:{children:ReactNode}){
  },[setupVersion]);
  useEffect(()=>{
   if(!sdk||!allowed)return;
-  let active=true,loading=false,failures=0;let retry:ReturnType<typeof setTimeout>|undefined;
+  let active=true,loading=false,failures=0;let retry:ReturnType<typeof setTimeout>|undefined,watchdog:ReturnType<typeof setTimeout>|undefined;
   const instance=sdk.InterstitialAd.createForAdRequest(liveAds?INTERSTITIAL_ID:sdk.TestIds.INTERSTITIAL,{requestNonPersonalizedAdsOnly:true});
   ad.current=instance;loadedAt.current=0;
-  const load=()=>{if(!active||!permit.current||loading||showing.current||loadedAt.current||AppState.currentState!=='active')return;loading=true;setInterstitialStatus('Loading test/live interstitial…');log('interstitial request');try{instance.load();}catch(e){setInterstitialStatus(describe(e));log('interstitial load exception',describe(e));schedule();}};
-  const schedule=()=>{loading=false;loadedAt.current=0;if(!active)return;clearTimeout(retry);failures++;retry=setTimeout(()=>{retry=undefined;load();},Math.min(120_000,30_000*2**Math.min(failures-1,2)));};
+  const load=()=>{if(!active||!permit.current||loading||showing.current||loadedAt.current||AppState.currentState!=='active')return;loading=true;setInterstitialStatus('Loading test/live interstitial…');log('interstitial request');watchdog=setTimeout(()=>{if(!active||!loading)return;loading=false;setInterstitialStatus('Ad load timed out; retrying');log('interstitial load timed out');setGeneration(g=>g+1);},45000);try{instance.load();}catch(e){setInterstitialStatus(describe(e));log('interstitial load exception',describe(e));schedule();}};
+  const schedule=()=>{clearTimeout(watchdog);loading=false;loadedAt.current=0;if(!active)return;clearTimeout(retry);failures++;retry=setTimeout(()=>{retry=undefined;load();},Math.min(120_000,30_000*2**Math.min(failures-1,2)));};
   retryLoad.current=()=>{if(!active)return;clearTimeout(retry);retry=setTimeout(()=>{retry=undefined;if(active)setGeneration(g=>g+1);},30_000);};
   const unsub=[
-   instance.addAdEventListener(sdk.AdEventType.LOADED,()=>{if(!active)return;loading=false;failures=0;loadedAt.current=Date.now();setInterstitialStatus('Loaded and ready');log('interstitial loaded');}),
+   instance.addAdEventListener(sdk.AdEventType.LOADED,()=>{if(!active)return;clearTimeout(watchdog);loading=false;failures=0;loadedAt.current=Date.now();setInterstitialStatus('Loaded and ready');log('interstitial loaded');}),
    instance.addAdEventListener(sdk.AdEventType.CLOSED,()=>{showing.current=false;loadedAt.current=0;loading=false;setInterstitialStatus('Closed');log('interstitial closed');if(active)load();}),
    instance.addAdEventListener(sdk.AdEventType.ERROR,e=>{showing.current=false;setInterstitialStatus(describe(e));log('interstitial error',describe(e));schedule();}),
   ];
@@ -63,7 +63,7 @@ export function AdsProvider({children}:{children:ReactNode}){
   // Refresh aged inventory away from the transition; never display an ad later.
   const expiry=setInterval(()=>{if(loadedAt.current&&Date.now()-loadedAt.current>=MAX_AD_AGE_MS&&!showing.current){loadedAt.current=0;setGeneration(g=>g+1);}},60_000);
   const start=setTimeout(load,0);
-  return()=>{active=false;clearTimeout(start);clearTimeout(retry);clearInterval(expiry);app.remove();unsub.forEach(fn=>fn());if(ad.current===instance){ad.current=null;loadedAt.current=0;retryLoad.current=null;}};
+  return()=>{active=false;clearTimeout(start);clearTimeout(retry);clearTimeout(watchdog);clearInterval(expiry);app.remove();unsub.forEach(fn=>fn());if(ad.current===instance){ad.current=null;loadedAt.current=0;retryLoad.current=null;}};
  },[sdk,allowed,generation]);
  const finishTrade=useCallback(()=>{
   if(!hydrated.current||!permit.current)return;
@@ -76,7 +76,7 @@ export function AdsProvider({children}:{children:ReactNode}){
   showing.current=true;loadedAt.current=0;
   void AsyncStorage.setItem(storageKey,String(now)).catch(()=>{});
   // The action proceeds regardless of show success; no delayed fullscreen ad.
-  try{void instance.show().catch(()=>{showing.current=false;if(ad.current===instance)retryLoad.current?.();});}catch{showing.current=false;if(ad.current===instance)retryLoad.current?.();}
+  try{void instance.show().catch(e=>{showing.current=false;setInterstitialStatus(describe(e));log('interstitial show error',describe(e));if(ad.current===instance)retryLoad.current?.();});}catch(e){showing.current=false;setInterstitialStatus(describe(e));log('interstitial show error',describe(e));if(ad.current===instance)retryLoad.current?.();}
  },[]);
  const testInterstitial=useCallback(()=>{
   if(!__DEV__||liveAds)return;

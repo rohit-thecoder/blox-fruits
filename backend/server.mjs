@@ -1,5 +1,6 @@
 import http from 'node:http';
 import {randomUUID} from 'node:crypto';
+import {networkInterfaces} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {fetchJson,cached,validateCatalog,validateDealer,validateCodes,unavailable} from './providers.mjs';
@@ -35,4 +36,4 @@ export function makeServer(env=process.env,fetcher=fetch,clock=Date.now){
  return send(res,404,{error:'Not found'});
  }catch{return send(res,503,{error:'Service unavailable'});}});
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const port=Number(process.env.PORT)||8787;makeServer().listen(port,'0.0.0.0',()=>console.log('Fruit companion API listening on '+port));}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const port=Number(process.env.PORT)||8787;const server=makeServer();server.on('error',e=>{console.error('[FruitAPI] startup failed:',e.code??e.message);if(e.code==='EADDRINUSE')console.error('Port '+port+' is already in use. Stop the old API terminal before restarting.');process.exitCode=1;});server.listen(port,'0.0.0.0',()=>{console.log('Fruit companion API listening on '+port);console.log('[FruitAPI] local health: http://127.0.0.1:'+port+'/api/v1/health');for(const [name,addresses] of Object.entries(networkInterfaces()))for(const a of addresses??[])if(a.family==='IPv4'&&!a.internal)console.log('[FruitAPI] LAN candidate ('+name+'): http://'+a.address+':'+port+'/api/v1/health');});}
