@@ -18,11 +18,11 @@ function initialize(sdk:SDK){
  return initPromise;
 }
 export function AdsProvider({children}:{children:ReactNode}){
- const [sdk,setSdk]=useState<SDK|null>(null),[allowed,setAllowed]=useState(false),[privacyRequired,setPrivacyRequired]=useState(false),[privacyBusy,setPrivacyBusy]=useState(false),[status,setStatus]=useState('Ads inactive'),[generation,setGeneration]=useState(0),[interstitialStatus,setInterstitialStatus]=useState('Not initialized');
+ const [sdk,setSdk]=useState<SDK|null>(null),[allowed,setAllowed]=useState(false),[privacyRequired,setPrivacyRequired]=useState(false),[privacyBusy,setPrivacyBusy]=useState(false),[status,setStatus]=useState(Platform.OS==='android'&&Constants.executionEnvironment!=='storeClient'?'Initializing native ad SDK and consent…':'Native Android build required (Expo Go does not support ads)'),[generation,setGeneration]=useState(0),[interstitialStatus,setInterstitialStatus]=useState('Not initialized');
  const gate=useRef({...initialGate}),ad=useRef<Ad|null>(null),loadedAt=useRef(0),showing=useRef(false),permit=useRef(false),privacyLock=useRef(false),hydrated=useRef(false),retryLoad=useRef<(()=>void)|null>(null),lastFinish=useRef(0);
  useEffect(()=>{
-  if(Platform.OS!=='android'||Constants.executionEnvironment==='storeClient'){setStatus('Native Android build required (Expo Go does not support ads)');log('native ads skipped',Constants.executionEnvironment);return;}
-  setStatus('Initializing native ad SDK and consent…');log('starting',{environment:Constants.executionEnvironment,mode:liveAds?'live':'test'});
+  if(Platform.OS!=='android'||Constants.executionEnvironment==='storeClient'){log('native ads skipped',Constants.executionEnvironment);return;}
+  log('starting',{environment:Constants.executionEnvironment,mode:liveAds?'live':'test'});
   let active=true;
   void (async()=>{
    let module:SDK|null=null;
@@ -47,7 +47,7 @@ export function AdsProvider({children}:{children:ReactNode}){
   return()=>{active=false;permit.current=false;privacyLock.current=false;};
  },[]);
  useEffect(()=>{
-  if(!sdk||!allowed){setInterstitialStatus('Waiting for consent / SDK');return;}
+  if(!sdk||!allowed)return;
   let active=true,loading=false,failures=0;let retry:ReturnType<typeof setTimeout>|undefined;
   const instance=sdk.InterstitialAd.createForAdRequest(liveAds?INTERSTITIAL_ID:sdk.TestIds.INTERSTITIAL,{requestNonPersonalizedAdsOnly:true});
   ad.current=instance;loadedAt.current=0;
@@ -62,8 +62,8 @@ export function AdsProvider({children}:{children:ReactNode}){
   const app=AppState.addEventListener('change',s=>{if(s==='active'&&!retry)load();});
   // Refresh aged inventory away from the transition; never display an ad later.
   const expiry=setInterval(()=>{if(loadedAt.current&&Date.now()-loadedAt.current>=MAX_AD_AGE_MS&&!showing.current){loadedAt.current=0;setGeneration(g=>g+1);}},60_000);
-  load();
-  return()=>{active=false;clearTimeout(retry);clearInterval(expiry);app.remove();unsub.forEach(fn=>fn());if(ad.current===instance){ad.current=null;loadedAt.current=0;retryLoad.current=null;}};
+  const start=setTimeout(load,0);
+  return()=>{active=false;clearTimeout(start);clearTimeout(retry);clearInterval(expiry);app.remove();unsub.forEach(fn=>fn());if(ad.current===instance){ad.current=null;loadedAt.current=0;retryLoad.current=null;}};
  },[sdk,allowed,generation]);
  const finishTrade=useCallback(()=>{
   if(!hydrated.current||!permit.current)return;
@@ -98,6 +98,6 @@ export function AdsProvider({children}:{children:ReactNode}){
   }catch(e){log('privacy retry failed',describe(e));setStatus('Ads paused: '+describe(e));Alert.alert('Ad privacy','Unable to update privacy options. Ads are paused. Try again later.');}
   finally{privacyLock.current=false;setPrivacyBusy(false);}})();
  },[sdk,privacyRequired]);
- return <Context.Provider value={{sdk,allowed,privacyRequired,privacyBusy,status,interstitialStatus,testInterstitial,finishTrade,privacy}}>{children}</Context.Provider>;
+ return <Context.Provider value={{sdk,allowed,privacyRequired,privacyBusy,status,interstitialStatus:allowed?interstitialStatus:'Waiting for consent / SDK',testInterstitial,finishTrade,privacy}}>{children}</Context.Provider>;
 }
 export const useAds=()=>useContext(Context);
